@@ -29,13 +29,6 @@ public class ACS {
         tier1.addProcess(p);
     }
 
-    public Tier1 getTier1() { return tier1; }
-    public Tier2 getTier2() { return tier2; }
-    public Tier3 getTier3() { return tier3; }
-    public Queue<Process> getTier1Queue() { return tier1Queue; }
-    public List<Process> getTier2Queue() { return tier2Queue; }
-    public List<String> getQueueHistory() { return queueHistory; }
-
     public Result run(List<Process> processes) {
         tier1Queue.clear();
         tier2Queue.clear();

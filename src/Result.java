@@ -49,23 +49,6 @@ public class Result {
     public void addQueueState(String state) {
         queueHistory.add(state);
     }
-
-    public String getAlgorithmName() {
-        return algorithmName;
-    }
-
-    public List<Process> getProcesses() {
-        return processes;
-    }
-
-    public List<GanttSegment> getGanttChart() {
-        return ganttChart;
-    }
-
-    public List<String> getQueueHistory() {
-        return queueHistory;
-    }
-
     public void printGanttChart() {
         System.out.println("\n========== " + algorithmName + " Gantt Chart ==========");
 

@@ -8,17 +8,13 @@ public class Main {
         List<Process> processes = new ArrayList<>();
         int quantum = 3;
         int cs = 0;
-
-        System.out.println("==================================");
-        System.out.println("       CPU SCHEDULING SIMULATOR");
-        System.out.println("==================================");
+        System.out.println("                   CPU simulator       ");
+        System.out.println("================================================");
         System.out.println("1. Test Case 1");
         System.out.println("2. Test Case 2");
-        System.out.println("3. Enter Processes Manually");
-        System.out.print("Choose an option: ");
-
+        System.out.println("3. Enter it by yourself");
+        System.out.print("Choose: ");
         int choice = input.nextInt();
-
         switch (choice) {
             case 1:
                 processes.add(new Process(1, 0, 4, 2));
@@ -53,10 +49,10 @@ public class Main {
                     processes.add(new Process(i, arrivalTime, burstTime, priority));
                 }
 
-                System.out.print("\nEnter Time Quantum: ");
+                System.out.print("\nTime Quantum: ");
                 quantum = input.nextInt();
 
-                System.out.print("Enter Context Switch Time: ");
+                System.out.print("Context Switch Time: ");
                 cs = input.nextInt();
                 break;
 
@@ -66,31 +62,47 @@ public class Main {
                 return;
         }
 
-        System.out.println("\n========== PROCESS INFORMATION ==========");
+        if (choice == 1 || choice == 2) {
+            System.out.println("\nDefault Parameters: Q = " + quantum + ", CS = " + cs);
+            System.out.println("1. default");
+            System.out.println("2. Change q and cs");
+            System.out.print("Choose an option: ");
+
+            int parameterChoice = input.nextInt();
+
+            if (parameterChoice == 2) {
+                System.out.print("q: ");
+                quantum = input.nextInt();
+
+                System.out.print("cs: ");
+                cs = input.nextInt();
+            }
+        }
+        System.out.println("================================================");
+        System.out.println("                      Process       ");
         System.out.printf("%-10s %-12s %-12s %-10s%n",
                 "Process", "Arrival", "Burst", "Priority");
 
         for (Process p : processes) {
             System.out.printf("%-10s %-12d %-12d %-10d%n",
-                    "P" + p.getPid(),
-                    p.getArrivalTime(),
-                    p.getBurstTime(),
-                    p.getPriority());
+                    "P" + p.getPid(), p.getArrivalTime(),
+                    p.getBurstTime(), p.getPriority());
         }
 
         System.out.println("\nQuantum: " + quantum);
         System.out.println("Context Switch: " + cs);
 
-        System.out.println("\n========== SELECT ALGORITHM ==========");
-        System.out.println("1. Preemptive SJF (SRTF)");
-        System.out.println("2. Adaptive Container Scheduler (ACS)");
-        System.out.println("3. Run Both Algorithms");
+        System.out.println("\n          Algorithm         ");
+        System.out.println("1. SJF");
+        System.out.println("2. ACS");
+        System.out.println("3. Both");
         System.out.print("Choose an algorithm: ");
 
         int algorithmChoice = input.nextInt();
 
         if (algorithmChoice == 1 || algorithmChoice == 3) {
-            System.out.println("\n========== SJF RESULTS ==========");
+            System.out.println("================================================");
+            System.out.println("                    SJF results        ");
             SJF sjf = new SJF();
             Result sjfResult = sjf.run(processes, cs);
             sjfResult.printGanttChart();
@@ -98,7 +110,8 @@ public class Main {
         }
 
         if (algorithmChoice == 2 || algorithmChoice == 3) {
-            System.out.println("\n========== ACS RESULTS ==========");
+            System.out.println("================================================");
+            System.out.println("\n                   ACS Results        ");
             ACS acs = new ACS(quantum, cs);
             Result acsResult = acs.run(processes);
             acsResult.printGanttChart();
