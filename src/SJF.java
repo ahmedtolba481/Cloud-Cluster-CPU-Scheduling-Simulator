@@ -1,115 +1,69 @@
-
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 
 public class SJF {
 
     public Result run(List<Process> processes, int cs) {
+
+
         List<Process> pending = new ArrayList<>();
 
         for (Process p : processes) {
-
-            Process copy = new Process(
-                p.getPid(),
-                p.getArrivalTime(),
-                p.getBurstTime(),
-                p.getPriority()
-            );
-
+            Process copy = new Process(p.getPid(), p.getArrivalTime(), p.getBurstTime(),p.getPriority());
             pending.add(copy);
         }
+        for (int i = 0; i < pending.size(); i++) {
+            for (int j = 0; j < pending.size() - 1; j++) {
 
-        pending.sort(
-            Comparator.comparingInt(Process::getArrivalTime)
-        );
+                if (pending.get(j).getArrivalTime() >
+                        pending.get(j + 1).getArrivalTime()) {
 
+                    Process temp = pending.get(j);
+
+                    pending.set(j, pending.get(j + 1));
+                    pending.set(j + 1, temp);
+                }
+            }
+        }
         List<Process> readyQueue = new ArrayList<>();
-
+        Result result = new Result("SJF", pending);
         int time = 0;
         int nextArrival = 0;
         int finished = 0;
-
         Process previousProcess = null;
-
-        List<Result.GanttSegment> ganttChart = new ArrayList<>();
-
         while (finished < pending.size()) {
-            while (
-                nextArrival < pending.size() &&
-                pending.get(nextArrival).getArrivalTime() <= time
-            ) {
-                readyQueue.add(pending.get(nextArrival));
-                nextArrival++;
-            }
-            
-            Process selected = selectShortest(readyQueue);
-
+            nextArrival = addArrivedProcesses(
+                    pending, readyQueue, nextArrival, time
+            );
+            Process selected = findShortest(readyQueue);
             if (selected == null) {
-
                 if (nextArrival < pending.size()) {
-
                     int nextTime =
-                        pending.get(nextArrival).getArrivalTime();
-
-                    addSegment(
-                        ganttChart,
-                        "IDLE",
-                        time,
-                        nextTime
-                    );
-
+                            pending.get(nextArrival).getArrivalTime();
+                    result.addGanttSegment("IDLE", time, nextTime);
                     time = nextTime;
                     previousProcess = null;
                 }
-
                 continue;
             }
-
-            if (
-                previousProcess != null &&
-                previousProcess != selected &&
-                cs > 0
-            ) {
-
+            if (previousProcess != null &&
+                    previousProcess != selected && cs > 0) {
                 int csStart = time;
-
                 time += cs;
-
-                addSegment(
-                    ganttChart,
-                    "CS",
-                    csStart,
-                    time
-                );
-
-                while (
-                    nextArrival < pending.size() &&
-                    pending.get(nextArrival).getArrivalTime() <= time
-                ) {
-                    readyQueue.add(pending.get(nextArrival));
-                    nextArrival++;
-                }
-
-                selected = selectShortest(readyQueue);
+                result.addGanttSegment("CS", csStart, time);
+                nextArrival = addArrivedProcesses(pending, readyQueue, nextArrival, time);
+                selected = findShortest(readyQueue);
             }
-
             selected.setFirstStartTime(time);
 
-            int executionStart = time;
+            int startTime = time;
 
             selected.setRemainingTime(
-                selected.getRemainingTime() - 1
+                    selected.getRemainingTime() - 1
             );
 
             time++;
-
-            addSegment(
-                ganttChart,
-                "P" + selected.getPid(),
-                executionStart,
-                time
-            );
+            result.addGanttSegment("P" + selected.getPid(), startTime, time);
 
             if (selected.getRemainingTime() == 0) {
 
@@ -119,14 +73,29 @@ public class SJF {
 
                 finished++;
             }
-
             previousProcess = selected;
         }
 
-        return new Result(pending, ganttChart);
+        return result;
     }
 
-    private Process selectShortest(List<Process> readyQueue) {
+    private int addArrivedProcesses(
+            List<Process> pending,
+            List<Process> readyQueue,
+            int nextArrival,
+            int time) {
+
+        while (nextArrival < pending.size() &&
+                pending.get(nextArrival).getArrivalTime() <= time) {
+
+            readyQueue.add(pending.get(nextArrival));
+
+            nextArrival++;
+        }
+
+        return nextArrival;
+    }
+    private Process findShortest(List<Process> readyQueue) {
 
         Process selected = null;
 
@@ -136,59 +105,13 @@ public class SJF {
                 continue;
             }
 
-            if (
-                selected == null ||
-                p.getRemainingTime() < selected.getRemainingTime()
-            ) {
+            if (selected == null ||
+                    p.getRemainingTime() < selected.getRemainingTime()) {
+
                 selected = p;
             }
         }
 
         return selected;
-    }
-
-    private void addSegment(
-        List<Result.GanttSegment> ganttChart,
-        String label,
-        int startTime,
-        int endTime
-    ) {
-
-        if (startTime == endTime) {
-            return;
-        }
-
-        if (!ganttChart.isEmpty()) {
-
-            int lastIndex = ganttChart.size() - 1;
-
-            Result.GanttSegment last =
-                ganttChart.get(lastIndex);
-
-            if (
-                last.getLabel().equals(label) &&
-                last.getEndTime() == startTime
-            ) {
-
-                ganttChart.set(
-                    lastIndex,
-                    new Result.GanttSegment(
-                        label,
-                        last.getStartTime(),
-                        endTime
-                    )
-                );
-
-                return;
-            }
-        }
-
-        ganttChart.add(
-            new Result.GanttSegment(
-                label,
-                startTime,
-                endTime
-            )
-        );
     }
 }
