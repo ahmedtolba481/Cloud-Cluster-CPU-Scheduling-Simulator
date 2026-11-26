@@ -297,3 +297,123 @@
 .scroll-bar .thumb:hover {
     -fx-background-color: #8067F5;
 }
+/* Result summary cards */
+.summary-card {
+    -fx-background-color: #111D32;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 16;
+    -fx-min-height: 95;
+}
+
+.summary-purple {
+    -fx-border-color: #8067F5;
+}
+
+.summary-blue {
+    -fx-border-color: #4285F4;
+}
+
+.summary-cyan {
+    -fx-border-color: #20BFD5;
+}
+
+.summary-green {
+    -fx-border-color: #36C995;
+}
+
+.summary-title {
+    -fx-text-fill: #899BB9;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.summary-value {
+    -fx-text-fill: white;
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+}
+
+/* Gantt chart */
+.gantt-scroll {
+    -fx-background-color: #111A2E;
+    -fx-background: #111A2E;
+    -fx-border-color: #30415F;
+    -fx-border-radius: 10;
+}
+
+.gantt-process {
+    -fx-background-color: linear-gradient(to bottom, #5142A0, #352D70);
+    -fx-background-radius: 10;
+    -fx-border-color: #8875FF;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 15;
+}
+
+.gantt-switch {
+    -fx-background-color: #794C27;
+    -fx-background-radius: 10;
+    -fx-border-color: #E9A45D;
+    -fx-border-radius: 10;
+    -fx-padding: 15;
+}
+
+.gantt-idle {
+    -fx-background-color: #26354C;
+    -fx-background-radius: 10;
+    -fx-border-color: #60748F;
+    -fx-border-radius: 10;
+    -fx-padding: 15;
+}
+
+.gantt-name {
+    -fx-text-fill: white;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.gantt-time {
+    -fx-text-fill: #D1D9EE;
+    -fx-font-size: 11px;
+}
+
+/* ACS queue history */
+.queue-history {
+    -fx-control-inner-background: #101A2D;
+    -fx-text-fill: #B9C8E2;
+    -fx-highlight-fill: #5142A0;
+    -fx-highlight-text-fill: white;
+    -fx-font-family: "Consolas";
+    -fx-font-size: 12px;
+    -fx-border-color: #30415F;
+}
+
+/* Result tabs */
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #151F35;
+}
+
+.tab-pane .tab {
+    -fx-background-color: #202D46;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: #5142A0;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #C7D2E5;
+    -fx-font-size: 12px;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.tab-pane .tab-content-area {
+    -fx-background-color: #111A2E;
+    -fx-border-color: #30415F;
+}
