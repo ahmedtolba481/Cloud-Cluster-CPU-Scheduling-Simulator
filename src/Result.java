@@ -46,6 +46,18 @@ public class Result {
                 new GanttSegment(label, startTime, endTime)
         );
     }
+    public String getAlgorithmName() {
+        return algorithmName;
+    }
+    public List<Process> getProcesses() {
+        return processes;
+    }
+    public List<GanttSegment> getGanttChart() {
+        return ganttChart;
+    }
+    public List<String> getQueueHistory() {
+        return queueHistory;
+    }
     public void addQueueState(String state) {
         queueHistory.add(state);
     }
