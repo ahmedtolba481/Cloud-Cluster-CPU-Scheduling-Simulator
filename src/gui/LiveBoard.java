@@ -24,11 +24,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Live view of one algorithm run: process tokens move between lanes
- * (not arrived, queues, CPU, finished) while an event log fills in.
- * Everything is derived from the finished Result and the shared playback time.
- */
+
 public class LiveBoard extends VBox {
 
     private static final double TOKEN_W = 74;

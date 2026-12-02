@@ -37,7 +37,6 @@ import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import javafx.util.StringConverter;
-
 import java.util.ArrayList;
 import java.util.List;
 

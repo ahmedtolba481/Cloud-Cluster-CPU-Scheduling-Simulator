@@ -33,47 +33,35 @@ public class Main {
             case 3:
                 System.out.print("Enter number of processes: ");
                 int numberOfProcesses = input.nextInt();
-
                 for (int i = 1; i <= numberOfProcesses; i++) {
                     System.out.println("\nProcess P" + i);
-
                     System.out.print("Arrival Time: ");
                     int arrivalTime = input.nextInt();
-
                     System.out.print("Burst Time: ");
                     int burstTime = input.nextInt();
-
                     System.out.print("Priority: ");
                     int priority = input.nextInt();
-
                     processes.add(new Process(i, arrivalTime, burstTime, priority));
                 }
-
                 System.out.print("\nTime Quantum: ");
                 quantum = input.nextInt();
-
                 System.out.print("Context Switch Time: ");
                 cs = input.nextInt();
                 break;
-
             default:
                 System.out.println("Invalid option.");
                 input.close();
                 return;
         }
-
         if (choice == 1 || choice == 2) {
             System.out.println("\nDefault Parameters: Q = " + quantum + ", CS = " + cs);
             System.out.println("1. default");
             System.out.println("2. Change q and cs");
             System.out.print("Choose an option: ");
-
             int parameterChoice = input.nextInt();
-
             if (parameterChoice == 2) {
                 System.out.print("q: ");
                 quantum = input.nextInt();
-
                 System.out.print("cs: ");
                 cs = input.nextInt();
             }
@@ -82,24 +70,19 @@ public class Main {
         System.out.println("                      Process       ");
         System.out.printf("%-10s %-12s %-12s %-10s%n",
                 "Process", "Arrival", "Burst", "Priority");
-
         for (Process p : processes) {
             System.out.printf("%-10s %-12d %-12d %-10d%n",
                     "P" + p.getPid(), p.getArrivalTime(),
                     p.getBurstTime(), p.getPriority());
         }
-
         System.out.println("\nQuantum: " + quantum);
         System.out.println("Context Switch: " + cs);
-
         System.out.println("\n          Algorithm         ");
         System.out.println("1. SJF");
         System.out.println("2. ACS");
         System.out.println("3. Both");
         System.out.print("Choose an algorithm: ");
-
         int algorithmChoice = input.nextInt();
-
         if (algorithmChoice == 1 || algorithmChoice == 3) {
             System.out.println("================================================");
             System.out.println("                    SJF results        ");
@@ -108,7 +91,6 @@ public class Main {
             sjfResult.printGanttChart();
             Metrics.printResults(sjfResult.getProcesses());
         }
-
         if (algorithmChoice == 2 || algorithmChoice == 3) {
             System.out.println("================================================");
             System.out.println("\n                   ACS Results        ");
@@ -118,11 +100,9 @@ public class Main {
             Metrics.printResults(acsResult.getProcesses());
             acsResult.printQueueHistory();
         }
-
         if (algorithmChoice < 1 || algorithmChoice > 3) {
             System.out.println("Invalid algorithm choice.");
         }
-
         input.close();
     }
 }
